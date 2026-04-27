@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo VigSeg | Segurança Privada, Limpeza e Portaria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+            --secondary: #00d4ff;
+            --accent: #ff6b35;
+            --success: #00c853;
+            --warning: #ffd600;
+            --danger: #ff1744;
+            --dark: #0a0e27;
+            --darker: #050817;
+            --light: #ffffff;
+            --gray: #8b92b4;
+            --glass: rgba(255, 255, 255, 0.03);
+            --gradient-primary: linear-gradient(135deg, #0066cc 0%, #004d99 100%);
+            --gradient-accent: linear-gradient(135deg, #ff6b35 0%, #ff8f5a 100%);
+            --gradient-dark: linear-gradient(135deg, #0a0e27 0%, #1a1f4b 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVEGAÇÃO ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(5, 8, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0 30px;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 8, 23, 0.98);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            cursor: pointer;
+        }
+
+        .nav-logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== SEÇÕES ===== */
+        .section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--darker);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 102, 204, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 204, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 35px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== SERVIÇOS ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* ===== SDR IA ===== */
+        .sdr-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .sdr-button {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0, 102, 204, 0.5);
+            transition: all 0.3s;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .sdr-button:hover {
+            transform: scale(1.1);
+        }
+
+        .sdr-button::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .sdr-chat {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            height: 550px;
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .sdr-chat.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sdr-header {
+            background: var(--gradient-primary);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sdr-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .sdr-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .sdr-info p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .sdr-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: messageIn 0.3s ease;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            background: rgba(0, 102, 204, 0.2);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: rgba(0, 212, 255, 0.2);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .sdr-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .sdr-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .sdr-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .sdr-send {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .sdr-send:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== ORÇAMENTO APP ===== */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .app-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .app-header p {
+            color: var(--gray);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            background: rgba(10, 14, 39, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: var(--light);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.15);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300d4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 45px;
+        }
+
+        .escala-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .escala-option {
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .escala-option:hover,
+        .escala-option.active {
+            border-color: var(--secondary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .escala-option h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .escala-option p {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .cct-result {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.2) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .cct-result.active {
+            display: block;
+        }
+
+        .bdi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .bdi-group {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bdi-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .bdi-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bdi-item:last-child {
+            border-bottom: none;
+        }
+
+        .bdi-input {
+            width: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 6px 10px;
+            color: var(--light);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .insumo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .insumo-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .insumo-valor {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .results-hero {
+            background: var(--gradient-primary);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .result-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .dashboard-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        /* ===== CONTATO ===== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: var(--secondary);
+        }
+
+        .footer-desc {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 30px;
+            }
+
+            .sdr-chat {
+                width: 100%;
+                right: -30px;
+                bottom: 80px;
+                border-radius: 20px 20px 0 0;
+                height: 70vh;
+            }
+
+            .results-hero {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .slide-up {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        /* ===== UTILITÁRIOS ===== */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-40 { margin-bottom: 40px; }
+        .mt-40 { margin-top: 40px; }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Print */
+        @media print {
+            .navbar, .sdr-container, .no-print { display: none !important; }
+            .section { display: block !important; padding-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="showSection('home')">GRUPO <span>VIGSEG</span></div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')" class="active" id="nav-home">Início</a></li>
+                <li><a onclick="showSection('servicos')" id="nav-servicos">Serviços</a></li>
+                <li><a onclick="showSection('orcamento')" id="nav-orcamento">Orçamento</a></li>
+                <li><a onclick="showSection('dashboard')" id="nav-dashboard">Dashboard</a></li>
+                <li><a onclick="showSection('contato')" id="nav-contato">Contato</a></li>
+            </ul>
+            <button class="nav-cta no-print" onclick="showSection('orcamento')">Solicitar Orçamento</button>
+            <button class="mobile-menu-btn no-print" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- SEÇÃO HOME -->
+    <section class="section active" id="home">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-grid"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>🤖</span> Agora com Inteligência Artificial
+                </div>
+                <h1>
+                    Segurança e Limpeza<br>
+                    com <span class="highlight">Excelência</span>
+                </h1>
+                <p>
+                    Há mais de 15 anos protegendo empresas e patrimônios com tecnologia 
+                    de ponta, profissionais qualificados e soluções personalizadas para 
+                    cada necessidade.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('orcamento')">
+                        <span>📊</span> Fazer Orçamento
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('servicos')">
+                        <span>🔍</span> Conhecer Serviços
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="statClientes">0</div>
+                        <div class="stat-label">Clientes Atendidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statProfissionais">0</div>
+                        <div class="stat-label">Profissionais</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statAnos">0</div>
+                        <div class="stat-label">Anos de Experiência</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statEstados">0</div>
+                        <div class="stat-label">Estados Atendidos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SERVIÇOS -->
+    <section class="section" id="servicos">
+        <div style="padding: 120px 20px 60px; max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <p class="section-subtitle">Soluções completas em segurança e limpeza para sua empresa</p>
+            
+            <div class="services-grid">
+                <div class="service-card" onclick="showOrcamentoService('vigilancia')">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Vigilância Patrimonial</h3>
+                    <p>Segurança 24h com vigilantes armados e desarmados, monitoramento por câmeras e rondas ostensivas para proteção completa do seu patrimônio.</p>
+                </div>
+                <div class="service-card" onclick="showOrcamentoService('limpeza')">
+                    <div class="service-icon">✨</div>
+                    <h3>Limpeza e Conservação</h3>
+                    <p>Serviços de limpeza profissional para empresas, condomínios e indústrias com produtos de alta qualidade e equipe especializada.</p>
+                </div>
+                <div class="service-card" onclick="showOrcamentoService('portaria')">
+                    <div class="service-icon">🏢</div>
+                    <h3>Portaria e Controle de Acesso</h3>
+                    <p>Controle de acesso inteligente, recepção e portaria para condomínios e empresas com tecnologia de reconhecimento facial e biometria.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📹</div>
+                    <h3>Monitoramento CFTV</h3>
+                    <p>Central de monitoramento 24h com câmeras de alta definição, análise de vídeo por IA e alertas em tempo real.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Automação e IA</h3>
+                    <p>Soluções de automação para condomínios e empresas, incluindo reconhecimento facial, controle de acesso inteligente e análise preditiva.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Treinamento e Certificação</h3>
+                    <p>Capacitação profissional para vigilantes, porteiros e equipe de limpeza com certificações reconhecidas pelo mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO ORÇAMENTO (APP COMPLETO) -->
+    <section class="section" id="orcamento">
+        <div class="app-container">
+            <div class="app-header">
+                <h2>📊 Sistema de Orçamento</h2>
+                <p>Calcule o custo da sua mão de obra em segundos com dados atualizados das CCTs</p>
+            </div>
+
+            <!-- Seleção CCT -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📋</div>
+                    <div>
+                        <h3 style="font-size: 1.3rem;">Convenção Coletiva de Trabalho</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Selecione a CCT específica para carregar dados automáticos</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Categoria</label>
+                        <select id="categoria" class="form-control" onchange="filtrarCCTs()">
+                            <option value="">Todas as categorias...</option>
+                            <option value="vigilancia">Vigilância e Segurança Privada</option>
+                            <option value="limpeza">Limpeza e Conservação</option>
+                            <option value="portaria">Portaria e Serviços Gerais</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado</label>
+                        <select id="estado" class="form-control" onchange="filtrarCCTs()">
+                            <option value="">Todos os estados...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ano da CCT</label>
+                        <select id="anoCCT" class="form-control" onchange="filtrarCCTs()">
+                            <option value="2026">2026 (Projeção)</option>
+                            <option value="2025">2025 (Vigente)</option>
+                            <option value="2024">2024 (Anterior)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">CCT Específica</label>
+                        <select id="cctSelecionada" class="form-control" onchange="aplicarCCT()">
+                            <option value="">Escolha uma CCT...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="cctResult" class="cct-result">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <div style="font-size: 1.3rem; font-weight: 700; color: var(--secondary);" id="cctNome"></div>
+                            <div style="color: var(--gray); margin-top: 5px;" id="cctVigencia"></div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <span style="background: rgba(0, 212, 255, 0.2); color: var(--secondary); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;" id="cctAno"></span>
+                            <span style="background: rgba(255, 107, 53, 0.2); color: var(--accent); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;" id="cctReajuste"></span>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;" id="cctSalarios"></div>
+                </div>
+            </div>
+
+            <!-- Configuração -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">👤</div>
+                    <div>
+                        <h3 style="font-size: 1.3rem;">Configuração do Posto</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Defina escala, cargo e quantitativo</p>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label class="form-label">Escala de Trabalho</label>
+                    <div class="escala-selector">
+                        <div class="escala-option active" onclick="selecionarEscala(this, '5x2')">
+                            <h4>5x2 (44h)</h4>
+                            <p>Seg-Sex • 220h/mês</p>
+                        </div>
+                        <div class="escala-option" onclick="selecionarEscala(this, '12x36')">
+                            <h4>12x36</h4>
+                            <p>12h trabalhadas • 36h folga</p>
+                        </div>
+                        <div class="escala-option" onclick="selecionarEscala(this, '12x60')">
+                            <h4>12x60</h4>
+                            <p>12h trabalhadas • 60h folga</p>
+                        </div>
+                        <div class="escala-option" onclick="selecionarEscala(this, '24x72')">
+                            <h4>24x72</h4>
+                            <p>24h trabalhadas • 72h folga</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Cargo/Função</label>
+                        <select id="cargo" class="form-control" onchange="atualizarSalario()">
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Salário Base (R$)</label>
+                        <input type="number" id="salarioBase" class="form-control" step="0.01" onchange="calcular()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Qtd. Funcionários</label>
+                        <input type="number" id="qtdFunc" class="form-control" value="1" min="1" onchange="calcular()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">CNAE (RAT/FAP)</label>
+                        <select id="cnae" class="form-control" onchange="atualizarRATFAP()">
+                            <option value="3_1.0">Vigilância (RAT 3% - FAP 1.0)</option>
+                            <option value="3_0.8">Vigilância (RAT 3% - FAP 0.8)</option>
+                            <option value="3_1.2">Vigilância (RAT 3% - FAP 1.2)</option>
+                            <option value="2_1.0">Limpeza (RAT 2% - FAP 1.0)</option>
+                            <option value="2_0.8">Limpeza (RAT 2% - FAP 0.8)</option>
+                            <option value="2_1.2">Limpeza (RAT 2% - FAP 1.2)</option>
+                            <option value="1_1.0">Escritório (RAT 1% - FAP 1.0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">Adicional Noturno</label>
+                        <select id="adicNoturno" class="form-control" onchange="calcular()">
+                            <option value="0">Não</option>
+                            <option value="0.35">35% (integral)</option>
+                            <option value="0.20">20% (parcial)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Periculosidade</label>
+                        <select id="periculosidade" class="form-control" onchange="calcular()">
+                            <option value="0">Não</option>
+                            <option value="0.30">Sim (30%)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Insalubridade</label>
+                        <select id="insalubridade" class="form-control" onchange="calcular()">
+                            <option value="0">Não</option>
+                            <option value="0.10">10% (mínimo)</option>
+                            <option value="0.20">20% (médio)</option>
+                            <option value="0.40">40% (máximo)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tempo de Serviço</label>
+                        <select id="tempoServico" class="form-control" onchange="calcular()">
+                            <option value="0">Até 1 ano</option>
+                            <option value="0.03">1-5 anos (3%)</option>
+                            <option value="0.05">5+ anos (5%)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Encargos -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">⚖️</div>
+                    <div>
+                        <h3 style="font-size: 1.3rem;">Encargos Trabalhistas e Sociais</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Todos os percentuais conforme legislação vigente</p>
+                    </div>
+                </div>
+
+                <div class="bdi-grid">
+                    <div class="bdi-group">
+                        <h3>📊 Previdenciários</h3>
+                        <div class="bdi-item"><span>INSS (Previdência)</span><input type="number" id="encINSS" class="bdi-input" value="20" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>RAT (Acidente Trabalho)</span><input type="number" id="encRAT" class="bdi-input" value="3" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>FAP (Fator Acidentário)</span><input type="number" id="encFAP" class="bdi-input" value="1.0" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>SAT Final (RAT × FAP)</span><input type="number" id="encSATFinal" class="bdi-input" value="3" readonly style="background: rgba(0,200,83,0.1); color: var(--success);"></div>
+                        <div class="bdi-item"><span>Salário-Educação</span><input type="number" id="encEducacao" class="bdi-input" value="2.5" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Sistema S (Sesc/Senac)</span><input type="number" id="encSistemaS" class="bdi-input" value="1.5" step="0.01" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>💰 FGTS e Rescisórios</h3>
+                        <div class="bdi-item"><span>FGTS Mensal</span><input type="number" id="encFGTS" class="bdi-input" value="8" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>FGTS Multa (40%)</span><input type="number" id="encFGTSMulta" class="bdi-input" value="3.2" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>FGTS sobre 13º</span><input type="number" id="encFGTS13" class="bdi-input" value="0.67" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>13º Salário</span><input type="number" id="enc13" class="bdi-input" value="8.33" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Férias + 1/3</span><input type="number" id="encFerias" class="bdi-input" value="11.11" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Aviso Prévio Indenizado</span><input type="number" id="encAviso" class="bdi-input" value="4.17" step="0.01" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>📋 Benefícios Mensais</h3>
+                        <div class="bdi-item"><span>VT (%)</span><input type="number" id="benVT" class="bdi-input" value="6" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>VA (R$)</span><input type="number" id="benVA" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Cesta Básica (R$)</span><input type="number" id="benCesta" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Assist. Médica (R$)</span><input type="number" id="benSaude" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Seguro de Vida (R$)</span><input type="number" id="benSeguro" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Outros (R$)</span><input type="number" id="benOutros" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>⚠️ Rescisão Trabalhista</h3>
+                        <div class="bdi-item"><span>Estabilidade (12m)</span><input type="number" id="resEstabilidade" class="bdi-input" value="4.17" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Multa Rescisória</span><input type="number" id="resMulta" class="bdi-input" value="2.5" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Férias Vencidas</span><input type="number" id="resFerias" class="bdi-input" value="2.78" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Desligamento Indireto</span><input type="number" id="resIndireto" class="bdi-input" value="1.5" step="0.01" onchange="calcular()"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insumos -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🛠️</div>
+                    <div>
+                        <h3 style="font-size: 1.3rem;">Insumos e Equipamentos</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">EPIs, uniformes, ferramentas e materiais</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Tipo</label>
+                        <select id="tipoInsumo" class="form-control">
+                            <option value="EPI">EPI (Equip. Proteção)</option>
+                            <option value="Uniforme">Uniforme</option>
+                            <option value="Ferramenta">Ferramenta</option>
+                            <option value="Produto">Produto Limpeza</option>
+                            <option value="Equipamento">Equipamento</option>
+                            <option value="Treinamento">Treinamento</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descrição</label>
+                        <input type="text" id="descInsumo" class="form-control" placeholder="Ex: Capacete de segurança">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Qtd.</label>
+                        <input type="number" id="qtdInsumo" class="form-control" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Valor Unit. (R$)</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="valorInsumo" class="form-control" step="0.01" placeholder="0,00">
+                            <button class="btn btn-primary" style="padding: 12px 20px; white-space: nowrap;" onclick="addInsumo()">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="listaInsumos" class="insumo-list"></div>
+            </div>
+
+            <!-- BDI -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">💼</div>
+                    <div>
+                        <h3 style="font-size: 1.3rem;">BDI - Bonificação e Despesas Indiretas</h3>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Composição completa do preço de venda</p>
+                    </div>
+                </div>
+
+                <div class="bdi-grid">
+                    <div class="bdi-group">
+                        <h3>🏢 Despesas Indiretas</h3>
+                        <div class="bdi-item"><span>Administração Central</span><input type="number" id="bdiAdm" class="bdi-input" value="6" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Despesas Financeiras</span><input type="number" id="bdiFinanceiro" class="bdi-input" value="1.5" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Seguros e Garantias</span><input type="number" id="bdiSeguro" class="bdi-input" value="0.8" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Riscos e Imprevistos</span><input type="number" id="bdiRisco" class="bdi-input" value="2" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Comissões</span><input type="number" id="bdiComissao" class="bdi-input" value="2" step="0.1" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>💵 Impostos Federais</h3>
+                        <div class="bdi-item"><span>PIS</span><input type="number" id="impPIS" class="bdi-input" value="0.65" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>COFINS</span><input type="number" id="impCOFINS" class="bdi-input" value="3" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>IRPJ</span><input type="number" id="impIR" class="bdi-input" value="1.5" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>CSLL</span><input type="number" id="impCSLL" class="bdi-input" value="1" step="0.01" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>CPRB</span><input type="number" id="impCPRB" class="bdi-input" value="0" step="0.01" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>🏛️ Impostos Municipais</h3>
+                        <div class="bdi-item"><span>ISS (Serviços)</span><input type="number" id="impISS" class="bdi-input" value="5" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Alvará/Permissões</span><input type="number" id="impAlvara" class="bdi-input" value="0.5" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Taxas Municipais</span><input type="number" id="impTaxas" class="bdi-input" value="0.3" step="0.1" onchange="calcular()"></div>
+                    </div>
+                    <div class="bdi-group">
+                        <h3>📈 Lucro e Resultado</h3>
+                        <div class="bdi-item"><span>Lucro Bruto Desejado</span><input type="number" id="bdiLucro" class="bdi-input" value="12" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item"><span>Reserva Técnica</span><input type="number" id="bdiReserva" class="bdi-input" value="1.5" step="0.1" onchange="calcular()"></div>
+                        <div class="bdi-item" style="margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--primary);">
+                            <span style="color: var(--secondary); font-weight: 700;">BDI TOTAL</span>
+                            <input type="text" id="bdiTotal" class="bdi-input" value="0%" readonly style="background: rgba(0,212,255,0.1); color: var(--secondary); width: 100px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-hero">
+                <div style="font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; opacity: 0.9; margin-bottom: 15px;">Preço de Venda Final</div>
+                <div style="font-size: 3.5rem; font-weight: 900; text-shadow: 0 4px 20px rgba(0,0,0,0.3);" id="totalVenda">R$ 0,00</div>
+                <div style="margin-top: 10px; opacity: 0.9; font-size: 1.1rem;" id="totalDetalhe">Por funcionário • Calcule para ver o resultado</div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card"><div class="result-label">Custo Direto</div><div class="result-value" id="resCD">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Encargos</div><div class="result-value" id="resEncargos">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Benefícios</div><div class="result-value" id="resBeneficios">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Insumos</div><div class="result-value" id="resInsumos">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Custo Total</div><div class="result-value" style="color: var(--accent);" id="resCT">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Despesas Indiretas</div><div class="result-value" id="resDI">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Impostos</div><div class="result-value" id="resImpostos">R$ 0,00</div></div>
+                <div class="result-card"><div class="result-label">Lucro Líquido</div><div class="result-value" style="color: var(--success);" id="resLucro">R$ 0,00</div></div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 40px;" class="no-print">
+                <button class="btn btn-primary" onclick="gerarRelatorio()"><span>📄</span> Gerar Orçamento</button>
+                <button class="btn btn-secondary" onclick="window.print()"><span>🖨️</span> Imprimir / PDF</button>
+                <button class="btn btn-secondary" onclick="limparTudo()"><span>🗑️</span> Novo Orçamento</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DASHBOARD -->
+    <section class="section" id="dashboard">
+        <div style="padding: 120px 20px 60px; max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Dashboard Inteligente</h2>
+            <p class="section-subtitle">Acompanhe métricas e automações em tempo real</p>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><span style="color: var(--success);">●</span> Orçamentos do Mês</h3>
+                    <div style="font-size: 3rem; font-weight: 800; margin: 20px 0;" id="dashOrcamentos">0</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <p style="color: var(--gray); margin-top: 10px;">Meta: 50 orçamentos</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3><span style="color: var(--secondary);">●</span> Taxa de Conversão</h3>
+                    <div style="font-size: 3rem; font-weight: 800; margin: 20px 0;" id="dashConversao">0%</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div>
+                    <p style="color: var(--gray); margin-top: 10px;">Média do setor: 15%</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3><span style="color: var(--accent);">●</span> Leads Capturados (IA)</h3>
+                    <div style="font-size: 3rem; font-weight: 800; margin: 20px 0;" id="dashLeads">0</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                    <p style="color: var(--gray); margin-top: 10px;">Via SDR Inteligente</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3><span style="color: var(--primary);">●</span> Faturamento Projetado</h3>
+                    <div style="font-size: 3rem; font-weight: 800; margin: 20px 0;" id="dashFaturamento">R$ 0</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+                    <p style="color: var(--gray); margin-top: 10px;">Baseado em orçamentos aprovados</p>
+                </div>
+            </div>
+
+            <div class="card mt-40">
+                <h3 style="margin-bottom: 25px;">🤖 Automações Ativas</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="background: rgba(0,200,83,0.1); border: 1px solid rgba(0,200,83,0.3); border-radius: 12px; padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div style="width: 10px; height: 10px; background: var(--success); border-radius: 50%;"></div>
+                            <span style="font-weight: 600;">SDR de IA</span>
+                        </div>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Capturando leads 24/7 via chat inteligente</p>
+                    </div>
+                    <div style="background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); border-radius: 12px; padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div style="width: 10px; height: 10px; background: var(--secondary); border-radius: 50%;"></div>
+                            <span style="font-weight: 600;">Follow-up Automático</span>
+                        </div>
+                        <p style="color: var(--gray); font-size: 0.9rem;">E-mails e WhatsApp automáticos para leads</p>
+                    </div>
+                    <div style="background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); border-radius: 12px; padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <div style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></div>
+                            <span style="font-weight: 600;">Análise de CCTs</span>
+                        </div>
+                        <p style="color: var(--gray); font-size: 0.9rem;">Atualização automática de convenções coletivas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CONTATO -->
+    <section class="section" id="contato">
+        <div style="padding: 120px 20px 60px; max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">Fale Conosco</h2>
+            <p class="section-subtitle">Nossa equipe está pronta para atender você</p>
+
+            <div class="card">
+                <form class="contact-form" onsubmit="enviarContato(event)">
+                    <div class="form-grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Nome</label>
+                            <input type="text" class="form-control" placeholder="Seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-grid grid-2" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label class="form-label">Telefone</label>
+                            <input type="tel" class="form-control" placeholder="(00) 00000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Empresa</label>
+                            <input type="text" class="form-control" placeholder="Nome da empresa">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label class="form-label">Serviço de Interesse</label>
+                        <select class="form-control">
+                            <option>Vigilância Patrimonial</option>
+                            <option>Limpeza e Conservação</option>
+                            <option>Portaria e Controle de Acesso</option>
+                            <option>Monitoramento CFTV</option>
+                            <option>Automação e IA</option>
+                            <option>Treinamento</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label class="form-label">Mensagem</label>
+                        <textarea class="form-control" placeholder="Descreva sua necessidade..." required></textarea>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 400px;">
+                            <span>📨</span> Enviar Mensagem
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📞</div>
+                    <h3 style="margin-bottom: 10px;">Telefone</h3>
+                    <p style="color: var(--gray);">(11) 4000-0000</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📧</div>
+                    <h3 style="margin-bottom: 10px;">E-mail</h3>
+                    <p style="color: var(--gray);">contato@vigseg.com.br</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 2.5rem; margin-bottom: 15px;">📍</div>
+                    <h3 style="margin-bottom: 10px;">Endereço</h3>
+                    <p style="color: var(--gray);">São Paulo, SP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">GRUPO <span>VIGSEG</span></div>
+                <p class="footer-desc">
+                    Há mais de 15 anos oferecendo soluções em segurança privada, 
+                    limpeza e portaria com excelência e tecnologia de ponta.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('servicos')">Vigilância Patrimonial</a></li>
+                    <li><a href="#" onclick="showSection('servicos')">Limpeza e Conservação</a></li>
+                    <li><a href="#" onclick="showSection('servicos')">Portaria</a></li>
+                    <li><a href="#" onclick="showSection('servicos')">Monitoramento CFTV</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Sobre Nós</a></li>
+                    <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                    <li><a href="#" onclick="showSection('orcamento')">Orçamento</a></li>
+                    <li><a href="#" onclick="showSection('contato')">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Redes Sociais</h4>
+                <ul>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Grupo VigSeg. Todos os direitos reservados. | Desenvolvido com 🤖 Inteligência Artificial</p>
+        </div>
+    </footer>
+
+    <!-- SDR DE IA (CHATBOT) -->
+    <div class="sdr-container">
+        <div class="sdr-chat" id="sdrChat">
+            <div class="sdr-header">
+                <div class="sdr-avatar">🤖</div>
+                <div class="sdr-info">
+                    <h4>VigSeg AI</h4>
+                    <p>SDR Inteligente • Online</p>
+                </div>
+                <button style="margin-left: auto; background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem;" onclick="toggleSDR()">✕</button>
+            </div>
+            <div class="sdr-messages" id="sdrMessages">
+                <div class="message bot">
+                    Olá! Sou o assistente virtual do <strong>Grupo VigSeg</strong>. 
+                    Posso ajudá-lo com:<br><br>
+                    • Orçamentos de mão de obra<br>
+                    • Informações sobre serviços<br>
+                    • Agendamento de visitas<br>
+                    • Dúvidas sobre CCTs<br><br>
+                    Como posso ajudar você hoje?
+                </div>
+            </div>
+            <div class="sdr-input-area">
+                <input type="text" class="sdr-input" id="sdrInput" placeholder="Digite sua mensagem..." onkeypress="if(event.key==='Enter')enviarSDR()">
+                <button class="sdr-send" onclick="enviarSDR()">➤</button>
+            </div>
+        </div>
+        <div class="sdr-button" onclick="toggleSDR()">
+            <span style="font-size: 1.8rem;">💬</span>
+        </div>
+    </div>
+
+    <script>
+        // ===== NAVEGAÇÃO =====
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.getElementById('nav-' + sectionId)?.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function showOrcamentoService(categoria) {
+            document.getElementById('categoria').value = categoria;
+            filtrarCCTs();
+            showSection('orcamento');
+        }
+
+        // ===== ANIMAÇÃO NÚMEROS =====
+        function animateNumber(id, target, prefix = '') {
+            const el = document.getElementById(id);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                el.textContent = prefix + Math.floor(current).toLocaleString('pt-BR');
+            }, 30);
+        }
+
+        // Inicia animações quando a home carrega
+        setTimeout(() => {
+            animateNumber('statClientes', 850);
+            animateNumber('statProfissionais', 3200);
+            animateNumber('statAnos', 15);
+            animateNumber('statEstados', 12);
+        }, 500);
+
+        // ===== SDR DE IA =====
+        function toggleSDR() {
+            document.getElementById('sdrChat').classList.toggle('active');
+        }
+
+        function enviarSDR() {
+            const input = document.getElementById('sdrInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            const messages = document.getElementById('sdrMessages');
+            
+            // Mensagem do usuário
+            messages.innerHTML += `<div class="message user">${msg}</div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            // Resposta da IA (simulada)
+            setTimeout(() => {
+                const resposta = gerarRespostaSDR(msg);
+                messages.innerHTML += `<div class="message bot">${resposta}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+            }, 800);
+        }
+
+        function gerarRespostaSDR(msg) {
+            const lower = msg.toLowerCase();
+            
+            if (lower.includes('orçamento') || lower.includes('preço') || lower.includes('custo') || lower.includes('valor')) {
+                return `Posso ajudar com seu orçamento! Acesse a aba <strong>"Orçamento"</strong> no menu superior para calcular custos de mão de obra com CCTs atualizadas.<br><br>Qual categoria você precisa?<br>• Vigilância<br>• Limpeza<br>• Portaria`;
+            }
+            if (lower.includes('vigilancia') || lower.includes('segurança') || lower.includes('seguranca')) {
+                return `Nosso serviço de <strong>Vigilância Patrimonial</strong> inclui:<br><br>• Vigilantes armados e desarmados<br>• Monitoramento 24h por CFTV<br>• Rondas ostensivas<br>• Controle de acesso<br><br>Quer fazer um orçamento?`;
+            }
+            if (lower.includes('limpeza') || lower.includes('faxina') || lower.includes('conservação')) {
+                return `Oferecemos <strong>Limpeza e Conservação</strong> completa:<br><br>• Limpeza empresarial<br>• Higienização industrial<br>• Conservação de áreas comuns<br>• Produtos de alta qualidade<br><br>Posso direcionar você para o orçamento?`;
+            }
+            if (lower.includes('portaria') || lower.includes('porteiro') || lower.includes('recepção')) {
+                return `Nosso serviço de <strong>Portaria</strong> inclui:<br><br>• Controle de acesso inteligente<br>• Recepção profissional<br>• Portaria remota<br>• Tecnologia de reconhecimento facial<br><br>Deseja saber mais?`;
+            }
+            if (lower.includes('cct') || lower.includes('convenção') || lower.includes('sindicato')) {
+                return `Nosso sistema possui CCTs atualizadas para <strong>todos os estados</strong> do Brasil!<br><br>Temos dados de 2024, 2025 e projeções para 2026.<br><br>Acesse a aba Orçamento e selecione seu estado para ver os salários atualizados.`;
+            }
+            if (lower.includes('contato') || lower.includes('telefone') || lower.includes('email')) {
+                return `Você pode entrar em contato conosco:<br><br>📞 (11) 4000-0000<br>📧 contato@vigseg.com.br<br>📍 São Paulo, SP<br><br>Ou preencha o formulário na aba <strong>Contato</strong>!`;
+            }
+            if (lower.includes('oi') || lower.includes('ola') || lower.includes('olá') || lower.includes('bom dia') || lower.includes('boa tarde')) {
+                return `Olá! 👋<br><br>Como posso ajudar você hoje? Posso:<br>• Gerar orçamentos<br>• Explicar nossos serviços<br>• Agendar visitas<br>• Tirar dúvidas sobre CCTs`;
+            }
+            if (lower.includes('agendar') || lower.includes('visita') || lower.includes('reunião')) {
+                return `Perfeito! Vou agendar uma visita para você.<br><br>Qual o melhor horário?<br>• Manhã (8h-12h)<br>• Tarde (13h-18h)<br><br>Deixe seu telefone que entraremos em contato!`;
+            }
+            
+            return `Entendi! Para melhor atendê-lo, posso:<br><br>1️⃣ Direcionar para o <strong>orçamento online</strong><br>2️⃣ Explicar nossos <strong>serviços</strong><br>3️⃣ Conectar com um <strong>consultor humano</strong><br><br>O que prefere?`;
+        }
+
+        // ===== BANCO DE DADOS CCT =====
+        const databaseCCT = {
+            "2026": {
+                "vigilancia": {
+                    "SP": { nome: "Sindvigilantes-SP / SEESP", reajuste: "IPCA + 2%", pisos: { "Vigilante": 2355.00, "Vigilante Armado": 2355.00, "Supervisor": 2600.00, "Monitoramento": 2200.00, "Porteiro": 2100.00 }, beneficios: { va: 18.00, cesta: 290.00 } },
+                    "RJ": { nome: "Sindvigilantes-RJ", reajuste: "IPCA + 2.5%", pisos: { "Vigilante": 2375.00, "Vigilante Armado": 2375.00, "Escolta Armada": 2970.00, "Supervisor": 2700.00 }, beneficios: { va: 21.00, cesta: 310.00 } },
+                    "BA": { nome: "Sindvigilantes-BA", reajuste: "IPCA + 3%", pisos: { "Vigilante": 1630.00, "Vigilante Armado": 1630.00, "Supervisor": 1870.00, "Monitoramento": 1720.00 }, beneficios: { va: 18.00, cesta: 242.00 } },
+                    "MG": { nome: "Sindvigilantes-MG", reajuste: "IPCA + 2.2%", pisos: { "Vigilante": 1925.00, "Vigilante Armado": 2200.00, "Supervisor": 2550.00 }, beneficios: { va: 19.00, cesta: 265.00 } },
+                    "PR": { nome: "Sindvigilantes-PR", reajuste: "IPCA + 2%", pisos: { "Vigilante": 1975.00, "Vigilante Armado": 2265.00, "Supervisor": 2620.00 }, beneficios: { va: 19.20, cesta: 270.00 } },
+                    "RS": { nome: "Sindvigilantes-RS", reajuste: "IPCA + 2.1%", pisos: { "Vigilante": 2025.00, "Vigilante Armado": 2320.00, "Supervisor": 2685.00 }, beneficios: { va: 19.80, cesta: 275.00 } },
+                    "SC": { nome: "Sindvigilantes-SC", reajuste: "IPCA + 2%", pisos: { "Vigilante": 1955.00, "Vigilante Armado": 2245.00, "Supervisor": 2595.00 }, beneficios: { va: 19.20, cesta: 268.00 } },
+                    "DF": { nome: "Sindvigilantes-DF", reajuste: "IPCA + 2.5%", pisos: { "Vigilante": 2185.00, "Vigilante Armado": 2500.00, "Supervisor": 2915.00 }, beneficios: { va: 21.00, cesta: 310.00 } },
+                    "GO": { nome: "Sindvigilantes-GO", reajuste: "IPCA + 2.3%", pisos: { "Vigilante": 1715.00, "Vigilante Armado": 1970.00, "Supervisor": 2285.00 }, beneficios: { va: 16.50, cesta: 238.00 } },
+                    "PE": { nome: "Sindvigilantes-PE", reajuste: "IPCA + 2.8%", pisos: { "Vigilante": 1715.00, "Vigilante Armado": 1965.00, "Supervisor": 2270.00 }, beneficios: { va: 17.20, cesta: 245.00 } },
+                    "CE": { nome: "Sindvigilantes-CE", reajuste: "IPCA + 2.9%", pisos: { "Vigilante": 1675.00, "Vigilante Armado": 1915.00, "Supervisor": 2220.00 }, beneficios: { va: 16.50, cesta: 232.00 } }
+                },
+                "limpeza": {
+                    "SP": { nome: "SEAC-SP / SIEMACO", reajuste: "IPCA + 2%", pisos: { "Auxiliar de Limpeza": 1785.00, "Faxineiro": 1785.00, "Agente de Higienização": 1785.00, "Líder": 1950.00, "Encarregado": 2340.00, "Hidrojatista": 2240.00 }, beneficios: { va: 21.50, cesta: 151.00 } },
+                    "RJ": { nome: "Sindilimpeza-RJ", reajuste: "IPCA + 2.2%", pisos: { "Auxiliar de Limpeza": 1750.00, "Faxineiro": 1800.00, "Supervisor": 2370.00 }, beneficios: { va: 17.80, cesta: 250.00 } },
+                    "MG": { nome: "Sindilimpeza-MG", reajuste: "IPCA + 2.1%", pisos: { "Auxiliar de Limpeza": 1665.00, "Faxineiro": 1715.00, "Supervisor": 2270.00 }, beneficios: { va: 17.00, cesta: 238.00 } },
+                    "BA": { nome: "Sindilimpeza-BA", reajuste: "IPCA + 2.5%", pisos: { "Auxiliar de Limpeza": 1510.00, "Faxineiro": 1560.00, "Supervisor": 2030.00 }, beneficios: { va: 15.00, cesta: 208.00 } },
+                    "PR": { nome: "Sindilimpeza-PR", reajuste: "IPCA + 2%", pisos: { "Auxiliar de Limpeza": 1685.00, "Faxineiro": 1735.00, "Supervisor": 2290.00 }, beneficios: { va: 17.20, cesta: 240.00 } }
+                },
+                "portaria": {
+                    "SP": { nome: "Sindicato dos Porteiros-SP", reajuste: "IPCA + 2%", pisos: { "Porteiro": 1945.00, "Controlador de Acesso": 1945.00, "Zelador": 2115.00, "Recepcionista": 1795.00 }, beneficios: { va: 18.50, cesta: 263.00 } },
+                    "RJ": { nome: "Sindicato dos Porteiros-RJ", reajuste: "IPCA + 2.3%", pisos: { "Porteiro": 1795.00, "Vigia": 1795.00, "Zelador": 1795.00, "Faxineiro": 1615.00 }, beneficios: { va: 17.50, cesta: 248.00 } },
+                    "MG": { nome: "Sindeac-MG", reajuste: "IPCA + 2.2%", pisos: { "Porteiro": 2102.00, "Controlador de Acesso": 2102.00, "Zelador": 2611.00, "Faxineiro": 1735.00, "Ascensorista": 1740.00 }, beneficios: { va: 18.80, cesta: 260.00 } },
+                    "PE": { nome: "STEALMOAIC-PE", reajuste: "IPCA + 2.8%", pisos: { "Porteiro": 1704.00, "Controlador de Acesso": 1590.00, "Zelador": 2028.00, "Vigia": 1704.00 }, beneficios: { va: 17.20, cesta: 245.00 } }
+                }
+            },
+            "2025": {
+                "vigilancia": {
+                    "SP": { nome: "Sindvigilantes-SP / SEESP", reajuste: "IPCA + 2%", pisos: { "Vigilante": 2315.00, "Vigilante Armado": 2315.00, "Supervisor": 2550.00, "Monitoramento": 2160.00, "Porteiro": 2060.00 }, beneficios: { va: 17.80, cesta: 285.00 } },
+                    "RJ": { nome: "Sindvigilantes-RJ", reajuste: "IPCA + 2.5%", pisos: { "Vigilante": 2335.00, "Vigilante Armado": 2335.00, "Escolta Armada": 2920.00, "Supervisor": 2650.00 }, beneficios: { va: 20.80, cesta: 305.00 } },
+                    "BA": { nome: "Sindvigilantes-BA", reajuste: "IPCA + 3%", pisos: { "Vigilante": 1600.00, "Vigilante Armado": 1600.00, "Supervisor": 1835.00, "Monitoramento": 1690.00 }, beneficios: { va: 17.60, cesta: 238.00 } },
+                    "MG": { nome: "Sindvigilantes-MG", reajuste: "IPCA + 2.2%", pisos: { "Vigilante": 1890.00, "Vigilante Armado": 2160.00, "Supervisor": 2500.00 }, beneficios: { va: 18.60, cesta: 260.00 } },
+                    "PR": { nome: "Sindvigilantes-PR", reajuste: "IPCA + 2%", pisos: { "Vigilante": 1940.00, "Vigilante Armado": 2220.00, "Supervisor": 2570.00 }, beneficios: { va: 18.90, cesta: 265.00 } },
+                    "RS": { nome: "Sindvigilantes-RS", reajuste: "IPCA + 2.1%", pisos: { "Vigilante": 1990.00, "Vigilante Armado": 2280.00, "Supervisor": 2635.00 }, beneficios: { va: 19.50, cesta: 270.00 } },
+                    "SC": { nome: "Sindvigilantes-SC", reajuste: "IPCA + 2%", pisos: { "Vigilante": 1920.00, "Vigilante Armado": 2200.00, "Supervisor": 2545.00 }, beneficios: { va: 18.90, cesta: 263.00 } },
+                    "DF": { nome: "Sindvigilantes-DF", reajuste: "IPCA + 2.5%", pisos: { "Vigilante": 2145.00, "Vigilante Armado": 2450.00, "Supervisor": 2860.00 }, beneficios: { va: 20.60, cesta: 305.00 } },
+                    "GO": { nome: "Sindvigilantes-GO", reajuste: "IPCA + 2.3%", pisos: { "Vigilante": 1685.00, "Vigilante Armado": 1930.00, "Supervisor": 2240.00 }, beneficios: { va: 16.20, cesta: 234.00 } },
+                    "PE": { nome: "Sindvigilantes-PE", reajuste: "IPCA + 2.8%", pisos: { "Vigilante": 1685.00, "Vigilante Armado": 1930.00, "Supervisor": 2225.00 }, beneficios: { va: 16.90, cesta: 241.00 } },
+                    "CE": { nome: "Sindvigilantes-CE", reajuste: "IPCA + 2.9%", pisos: { "Vigilante": 1645.00, "Vigilante Armado": 1885.00, "Supervisor": 2185.00 }, beneficios: { va: 16.20, cesta: 228.00 } }
+                },
+                "limpeza": {
+                    "SP": { nome: "SEAC-SP / SIEMACO", reajuste: "IPCA + 2%", pisos: { "Auxiliar de Limpeza": 1755.00, "Faxineiro": 1755.00, "Agente de Higienização": 1755.00, "Líder": 1915.00, "Encarregado": 2300.00, "Hidrojatista": 2200.00 }, beneficios: { va: 21.20, cesta: 148.00 } },
+                    "RJ": { nome: "Sindilimpeza-RJ", reajuste: "IPCA + 2.2%", pisos: { "Auxiliar de Limpeza": 1720.00, "Faxineiro": 1770.00, "Supervisor": 2330.00 }, beneficios: { va: 17.50, cesta: 246.00 } },
+                    "MG": { nome: "Sindilimpeza-MG", reajuste: "IPCA + 2.1%", pisos: { "Auxiliar de Limpeza": 1635.00, "Faxineiro": 1685.00, "Supervisor": 2230.00 }, beneficios: { va: 16.70, cesta: 234.00 } },
+                    "BA": { nome: "Sindilimpeza-BA", reajuste: "IPCA + 2.5%", pisos: { "Auxiliar de Limpeza": 1485.00, "Faxineiro": 1535.00, "Supervisor": 2000.00 }, beneficios: { va: 14.70, cesta: 204.00 } },
+                    "PR": { nome: "Sindilimpeza-PR", reajuste: "IPCA + 2%", pisos: { "Auxiliar de Limpeza": 1655.00, "Faxineiro": 1705.00, "Supervisor": 2250.00 }, beneficios: { va: 16.90, cesta: 236.00 } }
+                },
+                "portaria": {
+                    "SP": { nome: "Sindicato dos Porteiros-SP", reajuste: "IPCA + 2%", pisos: { "Porteiro": 1910.00, "Controlador de Acesso": 1910.00, "Zelador": 2075.00, "Recepcionista": 1760.00 }, beneficios: { va: 18.20, cesta: 259.00 } },
+                    "RJ": { nome: "Sindicato dos Porteiros-RJ", reajuste: "IPCA + 2.3%", pisos: { "Porteiro": 1760.00, "Vigia": 1760.00, "Zelador": 1760.00, "Faxineiro": 1585.00 }, beneficios: { va: 17.20, cesta: 244.00 } },
+                    "MG": { nome: "Sindeac-MG", reajuste: "IPCA + 2.2%", pisos: { "Porteiro": 2063.00, "Controlador de Acesso": 2063.00, "Zelador": 2563.00, "Faxineiro": 1702.00, "Ascensorista": 1707.00 }, beneficios: { va: 18.50, cesta: 255.00 } },
+                    "PE": { nome: "STEALMOAIC-PE", reajuste: "IPCA + 2.8%", pisos: { "Porteiro": 1672.00, "Controlador de Acesso": 1560.00, "Zelador": 1990.00, "Vigia": 1672.00 }, beneficios: { va: 16.90, cesta: 241.00 } }
+                }
+            },
+            "2024": {
+                "vigilancia": {
+                    "SP": { nome: "Sindvigilantes-SP / SEESP", reajuste: "IPCA + 2%", pisos: { "Vigilante": 2265.16, "Vigilante Armado": 2265.16, "Supervisor": 2500.00, "Monitoramento": 2100.00, "Porteiro": 2000.00 }, beneficios: { va: 17.28, cesta: 280.47 } },
+                    "RJ": { nome: "Sindvigilantes-RJ", reajuste: "IPCA + 2.5%", pisos: { "Vigilante": 2286.48, "Vigilante Armado": 2286.48, "Escolta Armada": 2858.09, "Supervisor": 2600.00 }, beneficios: { va: 20.00, cesta: 300.00 } },
+                    "BA": { nome: "Sindvigilantes-BA", reajuste: "IPCA + 3%", pisos: { "Vigilante": 1568.03, "Vigilante Armado": 1568.03, "Supervisor": 1800.00, "Monitoramento": 1650.00 }, beneficios: { va: 17.28, cesta: 233.73 } }
+                },
+                "limpeza": {
+                    "SP": { nome: "SEAC-SP / SIEMACO", reajuste: "IPCA + 2%", pisos: { "Auxiliar de Limpeza": 1717.20, "Faxineiro": 1717.20, "Agente de Higienização": 1717.20, "Líder": 1872.80, "Encarregado": 2247.37, "Hidrojatista": 2152.94 }, beneficios: { va: 20.76, cesta: 144.68 } }
+                },
+                "portaria": {
+                    "SP": { nome: "Sindicato dos Porteiros-SP", reajuste: "IPCA + 2%", pisos: { "Porteiro": 1871.41, "Controlador de Acesso": 1871.41, "Zelador": 2034.55, "Recepcionista": 1726.59 }, beneficios: { va: 18.00, cesta: 255.00 } },
+                    "RJ": { nome: "Sindicato dos Porteiros-RJ", reajuste: "IPCA + 2.3%", pisos: { "Porteiro": 1725.74, "Vigia": 1725.74, "Zelador": 1725.74, "Faxineiro": 1553.90 }, beneficios: { va: 17.00, cesta: 240.00 } }
+                }
+            }
+        };
+
+        const estados = [
+            {uf: 'AC', nome: 'Acre'}, {uf: 'AL', nome: 'Alagoas'}, {uf: 'AP', nome: 'Amapá'},
+            {uf: 'AM', nome: 'Amazonas'}, {uf: 'BA', nome: 'Bahia'}, {uf: 'CE', nome: 'Ceará'},
+            {uf: 'DF', nome: 'Distrito Federal'}, {uf: 'ES', nome: 'Espírito Santo'}, {uf: 'GO', nome: 'Goiás'},
+            {uf: 'MA', nome: 'Maranhão'}, {uf: 'MT', nome: 'Mato Grosso'}, {uf: 'MS', nome: 'Mato Grosso do Sul'},
+            {uf: 'MG', nome: 'Minas Gerais'}, {uf: 'PA', nome: 'Pará'}, {uf: 'PB', nome: 'Paraíba'},
+            {uf: 'PR', nome: 'Paraná'}, {uf: 'PE', nome: 'Pernambuco'}, {uf: 'PI', nome: 'Piauí'},
+            {uf: 'RJ', nome: 'Rio de Janeiro'}, {uf: 'RN', nome: 'Rio Grande do Norte'}, {uf: 'RS', nome: 'Rio Grande do Sul'},
+            {uf: 'RO', nome: 'Rondônia'}, {uf: 'RR', nome: 'Roraima'}, {uf: 'SC', nome: 'Santa Catarina'},
+            {uf: 'SP', nome: 'São Paulo'}, {uf: 'SE', nome: 'Sergipe'}, {uf: 'TO', nome: 'Tocantins'}
+        ];
+
+        let insumos = [];
+        let escalaAtual = '5x2';
+        let cctAtual = null;
+
+        // Inicialização
+        window.onload = function() {
+            const selectEstado = document.getElementById('estado');
+            estados.forEach(e => {
+                const opt = document.createElement('option');
+                opt.value = e.uf;
+                opt.textContent = `${e.nome} (${e.uf})`;
+                selectEstado.appendChild(opt);
+            });
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+            });
+            
+            calcular();
+        };
+
+        function filtrarCCTs() {
+            const categoria = document.getElementById('categoria').value;
+            const estado = document.getElementById('estado').value;
+            const ano = document.getElementById('anoCCT').value;
+            const selectCCT = document.getElementById('cctSelecionada');
+            
+            selectCCT.innerHTML = '<option value="">Escolha uma CCT...</option>';
+            
+            if (!ano || !databaseCCT[ano]) return;
+            
+            const dados = databaseCCT[ano];
+            Object.keys(dados).forEach(cat => {
+                if (categoria && cat !== categoria) return;
+                Object.keys(dados[cat]).forEach(uf => {
+                    if (estado && uf !== estado) return;
+                    const cct = dados[cat][uf];
+                    const opt = document.createElement('option');
+                    opt.value = `${ano}|${cat}|${uf}`;
+                    opt.textContent = `${cct.nome} - ${uf} (${ano})`;
+                    selectCCT.appendChild(opt);
+                });
+            });
+        }
+
+        function aplicarCCT() {
+            const valor = document.getElementById('cctSelecionada').value;
+            if (!valor) return;
+            
+            const [ano, cat, uf] = valor.split('|');
+            cctAtual = databaseCCT[ano][cat][uf];
+            
+            document.getElementById('cctNome').textContent = cctAtual.nome;
+            document.getElementById('cctVigencia').textContent = `Vigência: 01/01/${ano} a 31/12/${ano} • Data-base: Janeiro/${ano}`;
+            document.getElementById('cctAno').textContent = `CCT ${ano}`;
+            document.getElementById('cctReajuste').textContent = `Reajuste: ${cctAtual.reajuste}`;
+            
+            const salariosDiv = document.getElementById('cctSalarios');
+            salariosDiv.innerHTML = '';
+            Object.entries(cctAtual.pisos).forEach(([cargo, salario]) => {
+                const div = document.createElement('div');
+                div.style.cssText = 'background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; border-left: 4px solid var(--accent);';
+                div.innerHTML = `<div style="font-size: 0.9rem; color: var(--gray); margin-bottom: 5px;">${cargo}</div><div style="font-size: 1.4rem; font-weight: 700;">R$ ${salario.toFixed(2)}</div>`;
+                salariosDiv.appendChild(div);
+            });
+
+            if (cctAtual.beneficios.va) {
+                document.getElementById('benVA').value = (cctAtual.beneficios.va * 22).toFixed(2);
+            }
+            if (cctAtual.beneficios.cesta) {
+                document.getElementById('benCesta').value = cctAtual.beneficios.cesta.toFixed(2);
+            }
+
+            const selectCargo = document.getElementById('cargo');
+            selectCargo.innerHTML = '<option value="">Selecione...</option>';
+            Object.keys(cctAtual.pisos).forEach(cargo => {
+                const opt = document.createElement('option');
+                opt.value = cargo;
+                opt.textContent = cargo;
+                selectCargo.appendChild(opt);
+            });
+
+            document.getElementById('cctResult').classList.add('active');
+            calcular();
+        }
+
+        function selecionarEscala(el, tipo) {
+            document.querySelectorAll('.escala-option').forEach(e => e.classList.remove('active'));
+            el.classList.add('active');
+            escalaAtual = tipo;
+            atualizarSalario();
+        }
+
+        function atualizarSalario() {
+            const cargo = document.getElementById('cargo').value;
+            if (cctAtual && cargo) {
+                let salario = cctAtual.pisos[cargo];
+                if (escalaAtual === '12x36') salario *= 1.15;
+                else if (escalaAtual === '12x60') salario *= 1.25;
+                else if (escalaAtual === '24x72') salario *= 1.35;
+                document.getElementById('salarioBase').value = salario.toFixed(2);
+                calcular();
+            }
+        }
+
+        function atualizarRATFAP() {
+            const cnae = document.getElementById('cnae').value;
+            const [rat, fap] = cnae.split('_');
+            document.getElementById('encRAT').value = rat;
+            document.getElementById('encFAP').value = fap;
+            calcular();
+        }
+
+        function addInsumo() {
+            const tipo = document.getElementById('tipoInsumo').value;
+            const desc = document.getElementById('descInsumo').value;
+            const qtd = parseInt(document.getElementById('qtdInsumo').value) || 1;
+            const valor = parseFloat(document.getElementById('valorInsumo').value) || 0;
+            
+            if (!desc || !valor) {
+                alert('Preencha descrição e valor!');
+                return;
+            }
+            
+            insumos.push({ id: Date.now(), tipo, desc, qtd, valor, total: qtd * valor });
+            renderInsumos();
+            calcular();
+            
+            document.getElementById('descInsumo').value = '';
+            document.getElementById('valorInsumo').value = '';
+        }
+
+        function removeInsumo(id) {
+            insumos = insumos.filter(i => i.id !== id);
+            renderInsumos();
+            calcular();
+        }
+
+        function renderInsumos() {
+            const container = document.getElementById('listaInsumos');
+            container.innerHTML = '';
+            
+            insumos.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'insumo-item';
+                div.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600;">${item.desc}</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">${item.qtd}x ${item.tipo}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="insumo-valor">R$ ${item.total.toFixed(2)}</div>
+                        <button class="btn btn-secondary" style="padding: 8px 12px; font-size: 0.8rem;" onclick="removeInsumo(${item.id})">✕</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function calcular() {
+            const qtdFunc = parseInt(document.getElementById('qtdFunc').value) || 1;
+            let salarioBase = parseFloat(document.getElementById('salarioBase').value) || 0;
+            
+            let salario = salarioBase;
+            
+            const peric = parseFloat(document.getElementById('periculosidade').value) || 0;
+            if (peric > 0) salario += salarioBase * peric;
+            
+            const insal = parseFloat(document.getElementById('insalubridade').value) || 0;
+            if (insal > 0) salario += 1518.00 * insal;
+            
+            const adicNot = parseFloat(document.getElementById('adicNoturno').value) || 0;
+            if (adicNot > 0) salario += salarioBase * adicNot;
+            
+            const tempoServ = parseFloat(document.getElementById('tempoServico').value) || 0;
+            if (tempoServ > 0) salario += salarioBase * tempoServ;
+            
+            const vt = salario * (parseFloat(document.getElementById('benVT').value) || 0) / 100;
+            const va = parseFloat(document.getElementById('benVA').value) || 0;
+            const cesta = parseFloat(document.getElementById('benCesta').value) || 0;
+            const saude = parseFloat(document.getElementById('benSaude').value) || 0;
+            const seguro = parseFloat(document.getElementById('benSeguro').value) || 0;
+            const outros = parseFloat(document.getElementById('benOutros').value) || 0;
+            const totalBeneficios = vt + va + cesta + saude + seguro + outros;
+            
+            const inss = parseFloat(document.getElementById('encINSS').value) || 0;
+            const rat = parseFloat(document.getElementById('encRAT').value) || 0;
+            const fap = parseFloat(document.getElementById('encFAP').value) || 1.0;
+            const satFinal = rat * fap;
+            document.getElementById('encSATFinal').value = satFinal.toFixed(2);
+            const educacao = parseFloat(document.getElementById('encEducacao').value) || 0;
+            const sistemaS = parseFloat(document.getElementById('encSistemaS').value) || 0;
+            
+            const fgts = parseFloat(document.getElementById('encFGTS').value) || 0;
+            const fgtsMulta = parseFloat(document.getElementById('encFGTSMulta').value) || 0;
+            const fgts13 = parseFloat(document.getElementById('encFGTS13').value) || 0;
+            const decimo = parseFloat(document.getElementById('enc13').value) || 0;
+            const ferias = parseFloat(document.getElementById('encFerias').value) || 0;
+            const aviso = parseFloat(document.getElementById('encAviso').value) || 0;
+            
+            const estabilidade = parseFloat(document.getElementById('resEstabilidade').value) || 0;
+            const resMulta = parseFloat(document.getElementById('resMulta').value) || 0;
+            const resFerias = parseFloat(document.getElementById('resFerias').value) || 0;
+            const resIndireto = parseFloat(document.getElementById('resIndireto').value) || 0;
+            
+            const totalEncargosPerc = inss + satFinal + educacao + sistemaS + fgts + fgtsMulta + fgts13 + decimo + ferias + aviso + estabilidade + resMulta + resFerias + resIndireto;
+            const valorEncargos = salario * (totalEncargosPerc / 100);
+            
+            const totalInsumos = insumos.reduce((sum, i) => sum + i.total, 0);
+            const insumosPorFunc = totalInsumos / qtdFunc;
+            
+            const custoDireto = salario + totalBeneficios + insumosPorFunc;
+            const custoTotal = custoDireto + valorEncargos;
+            
+            const bdiAdm = parseFloat(document.getElementById('bdiAdm').value) || 0;
+            const bdiFin = parseFloat(document.getElementById('bdiFinanceiro').value) || 0;
+            const bdiSeg = parseFloat(document.getElementById('bdiSeguro').value) || 0;
+            const bdiRisco = parseFloat(document.getElementById('bdiRisco').value) || 0;
+            const bdiCom = parseFloat(document.getElementById('bdiComissao').value) || 0;
+            const totalDI = bdiAdm + bdiFin + bdiSeg + bdiRisco + bdiCom;
+            
+            const pis = parseFloat(document.getElementById('impPIS').value) || 0;
+            const cofins = parseFloat(document.getElementById('impCOFINS').value) || 0;
+            const ir = parseFloat(document.getElementById('impIR').value) || 0;
+            const csll = parseFloat(document.getElementById('impCSLL').value) || 0;
+            const cprb = parseFloat(document.getElementById('impCPRB').value) || 0;
+            const iss = parseFloat(document.getElementById('impISS').value) || 0;
+            const alvara = parseFloat(document.getElementById('impAlvara').value) || 0;
+            const taxas = parseFloat(document.getElementById('impTaxas').value) || 0;
+            const totalImpostosPerc = pis + cofins + ir + csll + cprb + iss + alvara + taxas;
+            
+            const lucro = parseFloat(document.getElementById('bdiLucro').value) || 0;
+            const reserva = parseFloat(document.getElementById('bdiReserva').value) || 0;
+            
+            const bdiTotal = totalDI + totalImpostosPerc + lucro + reserva;
+            document.getElementById('bdiTotal').value = bdiTotal.toFixed(2) + '%';
+            
+            const fator = 1 / (1 - (bdiTotal / 100));
+            const precoVenda = custoTotal * fator;
+            const precoTotal = precoVenda * qtdFunc;
+            
+            const valorDI = custoTotal * (totalDI / 100);
+            const valorImpostos = precoVenda * (totalImpostosPerc / 100);
+            const valorLucro = precoVenda * (lucro / 100);
+            
+            document.getElementById('resCD').textContent = `R$ ${custoDireto.toFixed(2)}`;
+            document.getElementById('resEncargos').textContent = `R$ ${valorEncargos.toFixed(2)}`;
+            document.getElementById('resBeneficios').textContent = `R$ ${totalBeneficios.toFixed(2)}`;
+            document.getElementById('resInsumos').textContent = `R$ ${insumosPorFunc.toFixed(2)}`;
+            document.getElementById('resCT').textContent = `R$ ${custoTotal.toFixed(2)}`;
+            document.getElementById('resDI').textContent = `R$ ${valorDI.toFixed(2)}`;
+            document.getElementById('resImpostos').textContent = `R$ ${valorImpostos.toFixed(2)}`;
+            document.getElementById('resLucro').textContent = `R$ ${valorLucro.toFixed(2)}`;
+            
+            document.getElementById('totalVenda').textContent = `R$ ${precoVenda.toFixed(2)}`;
+            
+            const detalhe = document.getElementById('totalDetalhe');
+            if (qtdFunc > 1) {
+                detalhe.textContent = `Por funcionário • Total mensal (${qtdFunc} func.): R$ ${precoTotal.toFixed(2)}`;
+            } else {
+                detalhe.textContent = 'Valor mensal por funcionário';
+            }
+        }
+
+        function gerarRelatorio() {
+            window.print();
+        }
+
+        function limparTudo() {
+            if (confirm('Deseja limpar todos os dados e iniciar um novo orçamento?')) {
+                insumos = [];
+                renderInsumos();
+                document.getElementById('categoria').value = '';
+                document.getElementById('estado').value = '';
+                document.getElementById('cctSelecionada').innerHTML = '<option value="">Escolha uma CCT...</option>';
+                document.getElementById('cctResult').classList.remove('active');
+                document.getElementById('cargo').innerHTML = '<option value="">Selecione...</option>';
+                document.getElementById('salarioBase').value = '';
+                document.getElementById('qtdFunc').value = '1';
+                calcular();
+            }
+        }
+
+        function enviarContato(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Nossa equipe entrará em contato em breve.');
+            e.target.reset();
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
